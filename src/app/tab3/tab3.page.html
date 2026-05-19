@@ -1,0 +1,48 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Listagem Completa</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div style="padding: 15px;">
+    <ion-button *ngIf="!showList" expand="block" color="primary" (click)="loadAllProducts()">
+      Mostrar Todos os Produtos
+    </ion-button>
+
+    <ion-button *ngIf="showList" expand="block" color="danger" (click)="hideList()">
+      Suprimir Lista
+    </ion-button>
+  </div>
+
+  <div *ngIf="isLoading" style="display: flex; justify-content: center; padding: 20px;">
+    <p>Carregando catálogo...</p>
+  </div>
+
+  <div *ngIf="showList && !isLoading">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12" size-sm="6" *ngFor="let product of products">
+          <ion-card style="margin: 8px 0; display: flex; align-items: center; padding: 10px;">
+            <ion-img [src]="product.image" style="width: 70px; height: 70px; object-fit: contain; margin-right: 15px; background: #fff; padding: 4px; border-radius: 4px;"></ion-img>
+            
+            <div style="flex: 1; min-width: 0;">
+              <ion-card-header style="padding: 0; margin-bottom: 2px;">
+                <ion-badge color="secondary" style="font-size: 0.75rem; margin-bottom: 4px;">ID: {{ product.id }}</ion-badge>
+                <ion-card-title style="font-size: 0.95rem; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                  {{ product.title }}
+                </ion-card-title>
+              </ion-card-header>
+
+              <ion-card-content style="padding: 0;">
+                <p style="font-size: 0.9rem; color: var(--ion-color-success); font-weight: bold; margin: 0;">
+                  ${{ product.price }}
+                </p>
+              </ion-card-content>
+            </div>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

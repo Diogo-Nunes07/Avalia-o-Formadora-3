@@ -1,0 +1,41 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Navegação Unitária</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="isLoading" style="display: flex; justify-content: center; padding: 40px;">
+    <p>Carregando os dados da FakeStore API...</p>
+  </div>
+
+  <div *ngIf="!isLoading && products.length > 0" style="padding: 10px;">
+    <ion-card style="margin-bottom: 20px;">
+      <div style="background: #fff; display: flex; justify-content: center; padding: 15px;">
+        <ion-img [src]="products[currentIndex].image" style="height: 200px; max-width: 100%; object-fit: contain;"></ion-img>
+      </div>
+      <ion-card-header>
+        <ion-badge color="secondary" style="margin-bottom: 5px;">ID: {{ products[currentIndex].id }}</ion-badge>
+        <ion-card-title style="font-size: 1.2rem;">{{ products[currentIndex].title }}</ion-card-title>
+        <ion-card-subtitle>{{ products[currentIndex].category }}</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p style="font-size: 1.2rem; color: var(--ion-color-success); font-weight: bold; margin-bottom: 10px;">
+          ${{ products[currentIndex].price }}
+        </p>
+        <p style="color: #666; text-align: justify;">{{ products[currentIndex].description }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <div style="display: flex; gap: 10px; padding: 0 5px;">
+      <ion-button expand="block" fill="outline" style="flex: 1;" (click)="prevProduct()" [disabled]="currentIndex === 0">
+        Anterior
+      </ion-button>
+      
+      <ion-button expand="block" style="flex: 1;" (click)="nextProduct()" [disabled]="currentIndex === products.length - 1">
+        Próximo
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
